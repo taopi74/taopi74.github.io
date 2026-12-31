@@ -203,6 +203,19 @@ mark { color: inherit; background: linear-gradient(174deg, transparent 12%, var(
 .player::backdrop { background: rgba(8, 12, 22, 0.78); }
 .player header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 0 8px 6px; }
 .player iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; background: #000; }
+.spreads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 48px; }
+.spread:nth-child(even) { margin-top: 64px; }
+.spread:nth-child(odd) { margin-bottom: 64px; }
+.spread:nth-child(n + 3) { margin-top: -8px; }
+.spread:nth-child(4) { margin-top: 56px; }
+.stack { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); margin-bottom: 26px; }
+.print { grid-area: 1 / 3 / 2 / 13; aspect-ratio: 4/3; padding: 9px; background: #fffdf6; box-shadow: 0 14px 28px -12px var(--shade), 0 0 0 1px var(--line); transform: rotate(1.4deg); }
+.print svg { display: block; width: 100%; height: 100%; }
+.stack .front { grid-area: 1 / 1 / 2 / 8; align-self: end; margin-top: 46%; transform: rotate(-2.4deg); z-index: 1; }
+.spread:nth-child(even) .print { grid-column: 1 / 11; transform: rotate(-1.2deg); }
+.spread:nth-child(even) .front { grid-column: 6 / 13; transform: rotate(2deg); }
+.spread .with { color: var(--soft); font-size: 0.93rem; margin: 2px 0 8px; }
+.spread p:last-child { max-width: 44ch; }
 .sticky { margin-top: 56px; max-width: 460px; padding: 22px 26px 24px; background: var(--note); color: var(--note-text); transform: rotate(-1.1deg); box-shadow: 0 12px 20px -12px var(--shade); font: 400 1.12rem/1.5 var(--hand); }
 .sticky b { display: block; font-size: 1.28rem; line-height: 1.35; margin: 2px 0 6px; }
 
@@ -248,6 +261,8 @@ footer .sheet { display: flex; flex-wrap: wrap; justify-content: space-between; 
   #hero .m { order: 2; padding-top: 34px; }
   .numbers { grid-template-columns: 1fr 1fr; justify-content: stretch; }
   .tools { grid-template-columns: 1fr; }
+  .spreads { grid-template-columns: 1fr; gap: 52px; }
+  .spread:nth-child(n) { margin: 0; }
   .projects { grid-template-columns: 1fr; }
   .now { margin: 6px 14px; }
   .taped.two::before { left: -22px; width: 80px; }
@@ -424,21 +439,39 @@ footer .sheet { display: flex; flex-wrap: wrap; justify-content: space-between; 
     <div class="m">Company projects</div>
     <div class="main">
       <h2>Built at work</h2>
-      <div class="projects">
-        <article class="project">
-          <div class="taped"><div class="pic"><svg class="ink" viewBox="0 0 240 180" role="img" aria-label="Sketch of a request moving through two teams to done"><path d="M22 72c12-2 30 1 44-1 2 12-1 24 1 36-14 2-30-1-45 1 1-12-1-24 0-36zM102 26c14-1 28 1 42 0 1 10-1 20 0 31-14 1-28-1-42 0 1-10-1-21 0-31zM102 122c14-1 28 1 42 0 1 10-1 20 0 31-14 1-28-1-42 0 1-10-1-21 0-31z"/><path d="M38 82a6 6 0 1112 0 6 6 0 01-12 0M33 101c1-13 22-13 23 0M112 38h22M112 46h14M112 134h22M112 142h14"/><path class="r" d="M70 84c14-3 12-40 28-42M91 36l8 6-7 7M70 95c14 3 12 40 28 42M91 131l8 6-7 7M148 42c18 2 14 32 27 38M165 78l11 3-1-11M148 137c18-2 14-34 27-40M175 108l1-11-11 2"/><path class="g" d="M178 89c0-28 44-28 44 0s-44 28-44 0zM189 90l8 9 15-19"/></svg></div></div>
+      <div class="spreads">
+        <article class="spread">
+          <div class="stack">
+            <div class="print back"><svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A home care van driving to a house in autumn hills"><defs><linearGradient id="s1" x2="0" y2="1"><stop stop-color="#e8a765"/><stop offset="1" stop-color="#f8e3b4"/></linearGradient></defs><path fill="url(#s1)" d="M0 0h320v220H0z"/><circle cx="236" cy="66" r="21" fill="#fff3d0"/><path fill="#b98a6c" d="M0 104l52-40 46 32 54-50 62 52 44-28 62 40v110H0z"/><path fill="#8a7a4d" d="M0 128c60-30 120-18 176-6s100-12 144-8v106H0z"/><path fill="#c08a35" d="M0 160c80-26 190-20 320-8v68H0z"/><path fill="#5b5a55" d="M118 220c4-34 70-34 108-50 20-9 10-17-6-24l10-1c28 8 36 20 12 32-34 16-52 18-46 43z"/><path fill="#4d5b36" d="M20 146l15-52 15 52zM46 152l13-42 13 42zM284 148l14-50 14 50z"/><path fill="#f3e7d2" d="M172 104h54v36h-54z"/><path fill="#8f3f2c" d="M164 106l35-26 35 26z"/><path fill="#ffd57a" d="M180 114h13v11h-13zM205 114h13v11h-13z"/><g transform="translate(140 4)"><path fill="#f2c230" d="M70 166c0-8 4-12 12-12h52c9 0 14 9 17 19l5 4v20H70z"/><path fill="#fbf6e6" d="M70 178h86v5H70z"/><path fill="#33475a" d="M78 160h20v13H78zM103 160h18v13h-18zM126 160h8c5 0 8 7 10 13h-18z"/><circle cx="90" cy="198" r="9" fill="#26262a"/><circle cx="138" cy="198" r="9" fill="#26262a"/><circle cx="90" cy="198" r="3.500" fill="#c9c9c9"/><circle cx="138" cy="198" r="3.500" fill="#c9c9c9"/></g></svg></div>
+            <div class="taped front"><div class="pic"><svg class="ink" viewBox="0 0 240 180" role="img" aria-label="Sketch of a request moving through two teams to done"><path d="M22 72c12-2 30 1 44-1 2 12-1 24 1 36-14 2-30-1-45 1 1-12-1-24 0-36zM102 26c14-1 28 1 42 0 1 10-1 20 0 31-14 1-28-1-42 0 1-10-1-21 0-31zM102 122c14-1 28 1 42 0 1 10-1 20 0 31-14 1-28-1-42 0 1-10-1-21 0-31z"/><path d="M38 82a6 6 0 1112 0 6 6 0 01-12 0M33 101c1-13 22-13 23 0M112 38h22M112 46h14M112 134h22M112 142h14"/><path class="r" d="M70 84c14-3 12-40 28-42M91 36l8 6-7 7M70 95c14 3 12 40 28 42M91 131l8 6-7 7M148 42c18 2 14 32 27 38M165 78l11 3-1-11M148 137c18-2 14-34 27-40M175 108l1-11-11 2"/><path class="g" d="M178 89c0-28 44-28 44 0s-44 28-44 0zM189 90l8 9 15-19"/></svg></div></div>
+          </div>
           <h3>CareFlow</h3>
           <p class="with">Enterprise healthcare, USA</p>
           <p>Moves patient intake, nursing and HR work through one automated flow.</p>
         </article>
-        <article class="project">
-          <div class="taped"><div class="pic"><svg class="ink" viewBox="0 0 240 180" role="img" aria-label="Sketch of a document being signed"><path d="M66 16c30-2 62 1 92 0l16 18c-1 42 1 86 0 128-36 2-74-1-109 1 2-48-1-98 1-147zM158 16c1 7-1 12 0 18h16"/><path class="y" d="M84 72h56"/><path d="M84 40h50M84 56h70M84 73h54M84 89h68M84 144h70"/><path class="g" d="M88 138c8-24 18-30 17-17-1 10-10 20-6 20 6 0 10-19 15-18 4 1-3 14 3 14 5 0 7-10 12-10 4 0 0 9 6 9 7 0 12-7 22-8"/><path class="r" d="M166 122l36-50 12 9-36 50-15 6zM195 81l12 9"/></svg></div></div>
+        <article class="spread">
+          <div class="stack">
+            <div class="print back"><svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A tidy desk by a window with papers and a plant"><path fill="#2f5b5c" d="M0 0h320v220H0z"/><path fill="#f4ead2" d="M108 16h124v112H108z"/><path fill="#a9d3dc" d="M115 23h52v98h-52zM173 23h52v98h-52z"/><path fill="#7fae86" d="M115 98c20-16 36-6 52-12v35h-52zM173 88c18 4 30-8 52 4v29h-52z"/><path fill="#fff" opacity=".35" d="M122 23h14l-21 50V40zM196 23h12l-35 74V72z"/><path fill="#b5773f" d="M0 158h320v62H0z"/><path fill="#cf9253" d="M0 152h320v12H0z"/><path fill="#b8452f" d="M30 124h34l-5 30H35z"/><path fill="#5f9a5a" d="M46 126c-32-14-34-42-22-50 14 10 20 28 22 50zM48 126c-8-34 2-58 12-60 8 20 2 42-12 60zM50 126c8-26 24-34 36-30 0 16-16 28-36 30z"/><path fill="#f7f3e8" d="M112 144l82-5 6 12-84 4z"/><path fill="#fff" d="M118 137l78-1 2 8-80 3z"/></svg></div>
+            <div class="taped front"><div class="pic"><svg class="ink" viewBox="0 0 240 180" role="img" aria-label="Sketch of a document being signed"><path d="M66 16c30-2 62 1 92 0l16 18c-1 42 1 86 0 128-36 2-74-1-109 1 2-48-1-98 1-147zM158 16c1 7-1 12 0 18h16"/><path class="y" d="M84 72h56"/><path d="M84 40h50M84 56h70M84 73h54M84 89h68M84 144h70"/><path class="g" d="M88 138c8-24 18-30 17-17-1 10-10 20-6 20 6 0 10-19 15-18 4 1-3 14 3 14 5 0 7-10 12-10 4 0 0 9 6 9 7 0 12-7 22-8"/><path class="r" d="M166 122l36-50 12 9-36 50-15 6zM195 81l12 9"/></svg></div></div>
+          </div>
           <h3>CareSign</h3>
           <p class="with">Enterprise healthcare, USA</p>
           <p>Sends care documents out for signature and tracks what is signed.</p>
         </article>
-        <article class="project">
-          <div class="taped"><div class="pic"><svg class="ink" viewBox="0 0 240 180" role="img" aria-label="Sketch of messy sheets turning into one clean table"><path d="M20 40l46-9 5 32-46 9zM30 78l48 8-6 34-47-8zM18 128l44-7 4 28-44 7zM22 51l46-9M35 38l5 31M28 95l47 8M47 81l-6 35M20 142l44-7"/><path class="r" d="M88 92c12-8 20 8 34-1M113 80l10 11-13 9"/><path class="y" d="M137 46h84"/><path d="M136 36c28-1 56 1 85 0 1 36-1 72 0 109-28 1-56-1-85 0 1-36-1-73 0-109zM136 57h85M136 79h85M136 101h85M136 123h85M165 36v109M193 36v109"/><path class="g" d="M200 68l4 5 9-11M200 90l4 5 9-11M200 112l4 5 9-11M200 134l4 5 9-11"/></svg></div></div>
+        <article class="spread">
+          <div class="stack">
+            <div class="print back"><svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="An armchair and a lamp in a warm room at night"><defs><radialGradient id="s2"><stop stop-color="#ffe2a0" stop-opacity=".85"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></radialGradient></defs><path fill="#8c4b3c" d="M0 0h320v220H0z"/><path fill="#6b3a30" d="M0 172h320v48H0z"/><path fill="#f0dfc0" d="M26 24h84v88H26z"/><path fill="#26375c" d="M32 30h34v76H32zM70 30h34v76H70z"/><circle cx="88" cy="50" r="8" fill="#f7ecc9"/><circle cx="238" cy="74" r="100" fill="url(#s2)"/><path fill="#3a2a26" d="M235 88h5v98h-5zM220 184h36v5h-36z"/><path fill="#f6d27c" d="M216 90l10-36h24l10 36z"/><path fill="#39706b" d="M112 104c0-24 84-24 84 0v52h-84z"/><path fill="#2c5955" d="M98 134c0-14 22-14 22 0v18h68v-18c0-14 22-14 22 0v46H98z"/><path fill="#e8b04a" d="M136 118l30-6 6 30-30 6z"/><path fill="#3a2a26" d="M106 180h8v12h-8zM194 180h8v12h-8z"/></svg></div>
+            <div class="taped front"><div class="pic"><svg class="ink" viewBox="0 0 240 180" role="img" aria-label="Sketch of details being pulled out of a care plan"><path d="M22 20c30-2 62 1 92 0 2 46-1 94 0 140-31 2-62-1-92 0 1-46-1-94 0-140zM50 14h36v12H50z"/><path class="y" d="M36 88h52M36 134h44"/><path d="M58 44h42M58 56h30M36 74h62M36 88h52M36 104h64M36 119h56M36 134h44"/><path class="r" d="M42 57c-14-9-6-19 0-11 6-8 14 2 0 11zM96 87c22-2 26-42 48-44M136 36l9 7-9 7M104 102c16-2 24-10 40-11M136 84l9 7-8 8M88 134c26 4 32 4 56 5M136 132l9 7-9 7"/><path d="M152 28c22-1 44 1 66 0v28c-22 1-44-1-66 0zM152 77c22-1 44 1 66 0v28c-22 1-44-1-66 0zM152 126c22-1 44 1 66 0v28c-22 1-44-1-66 0zM162 42h26M162 91h20M162 140h28"/><path class="g" d="M197 42l5 5 8-11M197 91l5 5 8-11M197 140l5 5 8-11"/></svg></div></div>
+          </div>
+          <h3>PoC Automation</h3>
+          <p class="with">Enterprise healthcare, USA</p>
+          <p>Pulls the data out of Plan of Care documents automatically.</p>
+        </article>
+        <article class="spread">
+          <div class="stack">
+            <div class="print back"><svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Shelves packed with binders"><path fill="#5a3a24" d="M0 0h320v220H0z"/><path fill="#7a8f4c" d="M10 26h19v42h-19zM189 28h13v40h-13zM249 21h10v47h-10zM206 87h12v49h-12zM10 164h13v40h-13zM87 159h17v45h-17zM136 164h18v40h-18zM252 161h14v43h-14zM294 156h18v48h-18z"/><path fill="#8c4a66" d="M30 30h18v38h-18zM103 16h12v52h-12zM159 28h13v40h-13zM233 26h15v42h-15zM21 90h10v46h-10zM59 97h13v39h-13zM91 94h18v42h-18zM110 87h19v49h-19zM255 93h19v43h-19zM24 156h12v48h-12zM190 165h15v39h-15z"/><path fill="#c4472f" d="M49 20h13v48h-13zM75 22h16v46h-16zM148 17h10v51h-10zM203 26h16v42h-16zM275 96h16v40h-16zM155 164h15v40h-15z"/><path fill="#40548c" d="M63 25h11v43h-11zM128 21h19v47h-19zM130 98h14v38h-14zM292 86h10v50h-10zM123 165h12v39h-12zM237 153h14v51h-14z"/><path fill="#e0a52f" d="M92 19h10v49h-10zM220 16h12v52h-12zM48 87h10v49h-10zM157 84h15v52h-15zM50 162h16v42h-16zM67 153h19v51h-19z"/><path fill="#efe3c8" d="M173 27h15v41h-15zM73 93h17v43h-17zM171 154h18v50h-18zM206 155h15v49h-15zM222 161h14v43h-14zM267 159h10v45h-10z"/><path fill="#2f6f73" d="M260 26h11v42h-11zM272 19h17v49h-17zM10 87h10v49h-10zM145 95h11v41h-11zM173 97h18v39h-18zM37 160h12v44h-12zM105 162h17v42h-17zM278 156h15v48h-15z"/><path fill="#fff" opacity=".75" d="M13 36h13v9h-13zM33 40h12v9h-12zM52 30h7v9h-7zM66 35h5v9h-5zM78 32h10v9h-10zM95 29h4v9h-4zM106 26h6v9h-6zM131 31h13v9h-13zM151 27h4v9h-4zM162 38h7v9h-7zM176 37h9v9h-9zM192 38h7v9h-7zM206 36h10v9h-10zM223 26h6v9h-6zM236 36h9v9h-9zM252 31h4v9h-4zM263 36h5v9h-5zM275 29h11v9h-11zM13 97h4v9h-4zM24 100h4v9h-4zM51 97h4v9h-4zM62 107h7v9h-7zM76 103h11v9h-11zM94 104h12v9h-12zM113 97h13v9h-13zM133 108h8v9h-8zM148 105h5v9h-5zM160 94h9v9h-9zM176 107h12v9h-12zM209 97h6v9h-6zM258 103h13v9h-13zM278 106h10v9h-10zM295 96h4v9h-4zM13 174h7v9h-7zM27 166h6v9h-6zM40 170h6v9h-6zM53 172h10v9h-10zM70 163h13v9h-13zM90 169h11v9h-11zM108 172h11v9h-11zM126 175h6v9h-6zM139 174h12v9h-12zM158 174h9v9h-9zM174 164h12v9h-12zM193 175h9v9h-9zM209 165h9v9h-9zM225 171h8v9h-8zM240 163h8v9h-8zM255 171h8v9h-8zM270 169h4v9h-4zM281 166h9v9h-9zM297 166h12v9h-12z"/><path fill="#a9713f" d="M0 68h320v9H0z"/><path fill="#a9713f" d="M0 136h320v9H0z"/><path fill="#a9713f" d="M0 204h320v9H0z"/></svg></div>
+            <div class="taped front"><div class="pic"><svg class="ink" viewBox="0 0 240 180" role="img" aria-label="Sketch of messy sheets turning into one clean table"><path d="M20 40l46-9 5 32-46 9zM30 78l48 8-6 34-47-8zM18 128l44-7 4 28-44 7zM22 51l46-9M35 38l5 31M28 95l47 8M47 81l-6 35M20 142l44-7"/><path class="r" d="M88 92c12-8 20 8 34-1M113 80l10 11-13 9"/><path class="y" d="M137 46h84"/><path d="M136 36c28-1 56 1 85 0 1 36-1 72 0 109-28 1-56-1-85 0 1-36-1-73 0-109zM136 57h85M136 79h85M136 101h85M136 123h85M165 36v109M193 36v109"/><path class="g" d="M200 68l4 5 9-11M200 90l4 5 9-11M200 112l4 5 9-11M200 134l4 5 9-11"/></svg></div></div>
+          </div>
           <h3>Dumpsheet</h3>
           <p class="with">Enterprise healthcare, USA</p>
           <p>Turns messy spreadsheet dumps into one clean, checked table.</p>
