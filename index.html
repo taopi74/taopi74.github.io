@@ -274,6 +274,45 @@ nav.scrolled {
   vertical-align: middle;
 }
 
+/* NIGHT SCENE */
+.hero-side { display: grid; gap: 20px; min-width: 0; }
+.scene {
+  position: relative;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  background: #0d1424;
+  border: 1px solid var(--border);
+}
+.scene canvas { display: block; width: 100%; height: 100%; }
+.scene-bar {
+  position: absolute; inset: 0 0 auto 0;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 8px 24px 16px;
+  color: #fff; font-size: 0.78rem;
+  background: linear-gradient(rgba(8, 12, 22, 0.6), transparent);
+}
+.scene-btns { display: flex; }
+.scene-btns button {
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  background: none; border: none; color: #fff; cursor: pointer;
+  transition: color 0.2s;
+}
+.scene-btns button:hover { color: #e3c98d; }
+.scene-btns button:focus-visible { outline-color: #e3c98d; outline-offset: -4px; }
+.scene-btns svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.scene-btns .i-on, .scene-btns .on .i-off { display: none; }
+.scene-btns .on .i-on { display: block; }
+.views { display: inline-flex; align-items: center; gap: 7px; font-variant-numeric: tabular-nums; }
+.views[hidden] { display: none; }
+.views svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.scene .views {
+  position: absolute; right: 12px; bottom: 12px;
+  padding: 5px 11px;
+  background: rgba(8, 12, 22, 0.78);
+  color: #fff; font-size: 0.8rem; font-weight: 500;
+}
+
 /* METRICS */
 .metrics {
   border-bottom: 1px solid var(--border);
@@ -839,6 +878,27 @@ footer a:hover { color: var(--text); }
           <a href="https://docs.google.com/document/d/1Zg8t5xM2LRbb-uEg5gzPTivXTLpyLfSO/export?format=pdf" target="_blank" rel="noopener" class="btn-secondary">Download CV</a>
         </div>
       </div>
+      <div class="hero-side">
+      <div class="scene rv" id="scene">
+        <canvas id="sceneCanvas" role="img" aria-label="Animated night skyline of Dhaka with a metro train passing over a river"></canvas>
+        <div class="scene-bar">
+          <span>Dhaka, after hours</span>
+          <div class="scene-btns">
+            <button type="button" id="scenePlay" class="on" aria-label="Pause animation">
+              <svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+              <svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>
+            </button>
+            <button type="button" id="sceneSound" aria-label="Turn sound on">
+              <svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500zM15.500 9a4 4 0 010 6M18 6.500a8 8 0 010 11"/></svg>
+              <svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500V5.500L7.500 9.500zM16 10l4 4M20 10l-4 4"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="views" data-views hidden title="Visitors to this portfolio">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="2.800"/></svg>
+          <span><span data-views-n></span> visitors</span>
+        </div>
+      </div>
       <div class="hero-meta rv">
         <div class="meta-row">
           <div class="meta-cell"><div class="meta-k">Location</div><div class="meta-v">Dhaka, Bangladesh</div></div>
@@ -848,6 +908,7 @@ footer a:hover { color: var(--text); }
           <div class="meta-cell"><div class="meta-k">Availability</div><div class="meta-v live">Open to Work</div></div>
           <div class="meta-cell"><div class="meta-k">Engagement</div><div class="meta-v">100% Remote</div></div>
         </div>
+      </div>
       </div>
     </div>
   </div>
@@ -1202,6 +1263,199 @@ btn.addEventListener('click', () => {
 });
 drawer.addEventListener('click', e => { if (e.target === drawer) close(); });
 document.querySelectorAll('.m-link').forEach(a => a.addEventListener('click', close));
+
+/* Visitor counter: adds one per browser, then only reads the total. */
+(async () => {
+  const API = 'https://abacus.jasoncameron.dev';
+  const KEY = 'taopi74.github.io/visitors';
+  const live = location.hostname === 'taopi74.github.io';
+  let seen = false;
+  try { seen = localStorage.getItem('counted') === '1'; } catch (e) {}
+  try {
+    const res = await fetch(`${API}/${live && !seen ? 'hit' : 'get'}/${KEY}`);
+    if (!res.ok) return;
+    const { value } = await res.json();
+    if (!Number.isFinite(value)) return;
+    if (live) { try { localStorage.setItem('counted', '1'); } catch (e) {} }
+    document.querySelectorAll('[data-views]').forEach(el => {
+      el.querySelector('[data-views-n]').textContent = value.toLocaleString('en-US');
+      el.hidden = false;
+    });
+  } catch (e) { /* service unreachable: the counter stays hidden */ }
+})();
+
+/* Night scene: drawn in code, no video file to download. */
+(() => {
+  const box = document.getElementById('scene');
+  const cv = document.getElementById('sceneCanvas');
+  const g = cv.getContext('2d');
+  const playBtn = document.getElementById('scenePlay');
+  const soundBtn = document.getElementById('sceneSound');
+  const W = 640, H = 400, TRACK = 292, WATER = 332, LOOP = 15, TRAIN = 520;
+  const bg = document.createElement('canvas');
+  let blink = [], t = 3.6, last = 0, raf = 0, visible = true;
+  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const trainX = () => W + 60 - ((t % LOOP) / 8) * (W + TRAIN + 120);
+
+  function paintBackground(scale) {
+    let seed = 74;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    bg.width = W * scale; bg.height = H * scale;
+    const c = bg.getContext('2d');
+    c.scale(scale, scale);
+    const sky = c.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, '#0d1424'); sky.addColorStop(0.42, '#2b3a5c'); sky.addColorStop(0.66, '#7d5f6a'); sky.addColorStop(0.83, '#d79a62');
+    c.fillStyle = sky; c.fillRect(0, 0, W, H);
+    for (let i = 0; i < 70; i++) {
+      c.fillStyle = `rgba(255,255,255,${0.15 + rnd() * 0.5})`;
+      c.fillRect(rnd() * W, rnd() * 170, 1.2, 1.2);
+    }
+    const glow = c.createRadialGradient(392, 88, 12, 392, 88, 120);
+    glow.addColorStop(0, 'rgba(250,228,180,0.42)'); glow.addColorStop(1, 'rgba(250,228,180,0)');
+    c.fillStyle = glow; c.fillRect(272, 0, 240, 210);
+    c.fillStyle = '#f7e8c6'; c.beginPath(); c.arc(392, 88, 24, 0, 7); c.fill();
+    c.fillStyle = 'rgba(196,172,128,0.35)';
+    for (const [mx, my, mr] of [[384, 82, 5], [399, 94, 6.500], [396, 77, 3]]) { c.beginPath(); c.arc(mx, my, mr, 0, 7); c.fill(); }
+    const haze = () => {
+      const f = c.createLinearGradient(0, 170, 0, WATER);
+      f.addColorStop(0, 'rgba(226,150,92,0)'); f.addColorStop(1, 'rgba(226,150,92,0.3)');
+      c.fillStyle = f; c.fillRect(0, 170, W, WATER - 170);
+    };
+
+    blink = [];
+    const row = (color, minH, maxH, lit, litColor, animate) => {
+      let x = -12;
+      while (x < W) {
+        const w = 38 + rnd() * 44, h = minH + rnd() * (maxH - minH), y = WATER - h;
+        c.fillStyle = color; c.fillRect(x, y, w, h);
+        if (rnd() > 0.55) { c.fillRect(x + w * 0.3, y - 9, w * 0.35, 9); c.fillRect(x + w * 0.45, y - 24, 1.5, 24); }
+        for (let wy = y + 9; wy < WATER - 6; wy += 9) {
+          for (let wx = x + 6; wx < x + w - 7; wx += 8) {
+            if (rnd() > lit) continue;
+            c.globalAlpha = 0.45 + rnd() * 0.55; c.fillStyle = litColor; c.fillRect(wx, wy, 4, 4.500);
+            c.globalAlpha = 1;
+            if (animate && rnd() < 0.06) blink.push([wx, wy, rnd() * 20, 5 + rnd() * 9, color]);
+          }
+        }
+        x += w + (rnd() > 0.7 ? 7 : 1);
+      }
+    };
+    row('#3b4564', 120, 205, 0.12, '#e0b98a', false); haze();
+    row('#1f2a45', 80, 165, 0.24, '#f3c27a', true); haze();
+    row('#0f1728', 40, 92, 0.32, '#ffd68c', true);
+  }
+
+  function paint() {
+    const k = cv.width / W;
+    g.setTransform(k, 0, 0, k, 0, 0);
+    g.drawImage(bg, 0, 0, W, H);
+    for (const [x, y, phase, period, color] of blink) {
+      if (((t + phase) % period) < period * 0.4) { g.fillStyle = color; g.fillRect(x - 0.5, y - 0.5, 5, 5.500); }
+    }
+    const x = trainX();
+    if (x < W && x > -TRAIN) {
+      for (let i = 0; i < 4; i++) {
+        const cx = x + i * 130;
+        g.fillStyle = '#c9ced6'; g.beginPath();
+        g.moveTo(cx + (i ? 0 : 16), TRACK - 32); g.lineTo(cx + 126, TRACK - 32);
+        g.lineTo(cx + 126, TRACK - 3); g.lineTo(cx, TRACK - 3); g.lineTo(cx, TRACK - (i ? 32 : 14)); g.fill();
+        g.fillStyle = '#1b6b50'; g.fillRect(cx, TRACK - 11, 126, 4);
+        g.fillStyle = '#ffe2a0';
+        for (let n = 0; n < 6; n++) g.fillRect(cx + 20 + n * 17, TRACK - 27, 12, 11);
+      }
+      const beam = g.createLinearGradient(x, 0, x - 110, 0);
+      beam.addColorStop(0, 'rgba(255,236,185,0.5)'); beam.addColorStop(1, 'rgba(255,236,185,0)');
+      g.fillStyle = beam; g.beginPath(); g.moveTo(x, TRACK - 10); g.lineTo(x - 110, TRACK - 24); g.lineTo(x - 110, TRACK); g.fill();
+    }
+    g.fillStyle = '#3c4048'; g.fillRect(0, TRACK - 3, W, 5);
+    g.fillStyle = '#23272f'; g.fillRect(0, TRACK + 2, W, 17);
+    for (let p = 70; p < W; p += 165) {
+      g.fillStyle = '#1d2129'; g.fillRect(p - 20, TRACK + 19, 40, 8); g.fillRect(p - 9, TRACK + 27, 18, WATER - TRACK - 27);
+    }
+    /* River: the scene above, mirrored in thin strips that sway. */
+    for (let y = 0; y < H - WATER; y += 2) {
+      const sway = Math.sin(y * 0.55 + t * 1.8) * (0.6 + y * 0.05);
+      const from = WATER - 2 - y * 1.900;
+      g.drawImage(cv, 0, from * k, cv.width, 2 * k, sway - 4, WATER + y, W + 8, 2.200);
+    }
+    const deep = g.createLinearGradient(0, WATER, 0, H);
+    deep.addColorStop(0, 'rgba(10,18,34,0.3)'); deep.addColorStop(1, 'rgba(10,18,34,0.78)');
+    g.fillStyle = deep; g.fillRect(0, WATER, W, H - WATER);
+    for (let i = 0; i < 16; i++) {
+      g.fillStyle = `rgba(247,226,180,${0.12 + 0.12 * Math.sin(t * 2 + i * 1.700)})`;
+      const w = 14 + (i * 7) % 22;
+      g.fillRect(392 - w / 2 + Math.sin(t + i) * 5, WATER + 3 + i * 4, w, 1.300);
+    }
+    /* Nouka, drifting. */
+    const bx = ((t * 7 + 150) % (W + 120)) - 60, by = 372 + Math.sin(t * 1.300) * 0.900;
+    g.fillStyle = '#070b14'; g.beginPath();
+    g.moveTo(bx - 40, by - 9); g.quadraticCurveTo(bx, by + 12, bx + 42, by - 12);
+    g.quadraticCurveTo(bx, by + 1, bx - 40, by - 9); g.fill();
+    g.beginPath(); g.moveTo(bx - 16, by - 1); g.quadraticCurveTo(bx - 2, by - 21, bx + 13, by - 1); g.fill();
+    g.fillRect(bx + 24, by - 21, 3.500, 15); g.beginPath(); g.arc(bx + 25.700, by - 23, 2.600, 0, 7); g.fill();
+    g.strokeStyle = '#070b14'; g.lineWidth = 1.200; g.beginPath(); g.moveTo(bx + 21, by - 19); g.lineTo(bx + 37, by + 8); g.stroke();
+    const lamp = g.createRadialGradient(bx - 20, by - 6, 0, bx - 20, by - 6, 20);
+    lamp.addColorStop(0, 'rgba(255,205,120,0.9)'); lamp.addColorStop(0.15, 'rgba(255,190,100,0.4)'); lamp.addColorStop(1, 'rgba(255,180,90,0)');
+    g.fillStyle = lamp; g.fillRect(bx - 40, by - 26, 40, 40);
+  }
+
+  function frame(now) {
+    t += Math.min((now - last) / 1000, 0.1); last = now;
+    paint(); mix();
+    raf = requestAnimationFrame(frame);
+  }
+  function sync() {
+    cancelAnimationFrame(raf);
+    const run = playing && visible;
+    if (run) { last = performance.now(); raf = requestAnimationFrame(frame); }
+    playBtn.classList.toggle('on', playing);
+    playBtn.setAttribute('aria-label', playing ? 'Pause animation' : 'Play animation');
+    if (audio) (run && soundOn) ? audio.resume() : audio.suspend();
+  }
+  function resize() {
+    const px = Math.round(box.clientWidth * Math.min(devicePixelRatio || 1, 2));
+    if (!px || px === cv.width) return;
+    cv.width = px; cv.height = Math.round(px * H / W);
+    paintBackground(px / W); paint();
+  }
+
+  /* Sound is synthesised: a low city hum, plus a rumble that follows the train. */
+  let audio = null, rumble = null, soundOn = false;
+  function buildAudio() {
+    audio = new (window.AudioContext || window.webkitAudioContext)();
+    const buf = audio.createBuffer(1, audio.sampleRate * 4, audio.sampleRate), d = buf.getChannelData(0);
+    let v = 0;
+    for (let i = 0; i < d.length; i++) { v = (v + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = v * 3.500; }
+    const layer = (freq, gain) => {
+      const src = audio.createBufferSource(), f = audio.createBiquadFilter(), a = audio.createGain();
+      src.buffer = buf; src.loop = true; f.type = 'lowpass'; f.frequency.value = freq; a.gain.value = gain;
+      src.connect(f).connect(a).connect(audio.destination); src.start();
+      return a;
+    };
+    layer(420, 0.12);
+    rumble = layer(900, 0);
+  }
+  function mix() {
+    if (!rumble || !soundOn) return;
+    const mid = trainX() + TRAIN / 2;
+    rumble.gain.setTargetAtTime(0.4 * Math.max(0, 1 - Math.abs(mid - W / 2) / 620), audio.currentTime, 0.15);
+  }
+
+  playBtn.addEventListener('click', () => { playing = !playing; sync(); });
+  soundBtn.addEventListener('click', () => {
+    if (!audio) buildAudio();
+    soundOn = !soundOn;
+    if (soundOn) playing = true;
+    soundBtn.classList.toggle('on', soundOn);
+    soundBtn.setAttribute('aria-label', soundOn ? 'Turn sound off' : 'Turn sound on');
+    sync();
+  });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(box);
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; sync(); });
+  new ResizeObserver(resize).observe(box);
+  resize(); sync();
+})();
 </script>
 </body>
 </html>
