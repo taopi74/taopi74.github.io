@@ -182,16 +182,27 @@ mark { color: inherit; background: linear-gradient(174deg, transparent 12%, var(
 .job li::before { content: ''; position: absolute; left: 2px; top: 0.76em; width: 13px; height: 2px; background: var(--red); transform: rotate(-7deg); }
 
 /* Projects */
-.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 50px 40px; }
+.projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 32px; }
+#projects .row + .row { margin-top: 76px; }
+.project { display: flex; flex-direction: column; }
 .project .taped { transform: rotate(-1deg); margin-bottom: 20px; }
-.project:nth-child(3n + 2) .taped { transform: rotate(1.2deg); }
-.project:nth-child(4n) .taped { transform: rotate(-0.4deg); }
-.pic { aspect-ratio: 16/9; overflow: hidden; display: block; background: var(--grid); }
-.pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.pic svg { width: 100%; height: 100%; color: var(--pen); stroke-width: 2.4; }
+.project:nth-child(3n + 2) .taped { transform: rotate(1.1deg); }
+.project:nth-child(3n) .taped { transform: rotate(-0.4deg); }
+.pic { position: relative; aspect-ratio: 4/3; display: block; background: var(--grid); color: var(--pen); }
+.pic > svg { display: block; width: 100%; height: 100%; stroke-width: 2.3; }
+.pic .r { stroke: var(--red); }
+.pic .g { stroke: var(--green); }
+.pic .y { stroke: var(--mark); stroke-width: 13; stroke-linecap: butt; }
+.pic text { font: 700 30px var(--hand); fill: currentColor; stroke: none; }
+.play { position: absolute; right: 4px; bottom: -22px; padding: 5px 13px 3px; font: 700 1rem/1.4 var(--hand); color: var(--paper); background: var(--pen); border-radius: var(--wobble); transition: transform 0.15s; }
+.pic:hover .play { transform: rotate(-3deg) scale(1.06); }
 .project .with { color: var(--soft); font-size: 0.93rem; margin: 2px 0 8px; }
-.go { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 6px; }
+.go { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: auto; padding-top: 6px; }
 .go a { font: 700 1.1rem/1.4 var(--hand); padding: 8px 0; }
+.player { width: min(960px, calc(100vw - 32px)); margin: auto; padding: 14px 14px 16px; border: 2px solid var(--line); background: var(--card); color: var(--text); }
+.player::backdrop { background: rgba(8, 12, 22, 0.78); }
+.player header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 0 8px 6px; }
+.player iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; background: #000; }
 .sticky { margin-top: 56px; max-width: 460px; padding: 22px 26px 24px; background: var(--note); color: var(--note-text); transform: rotate(-1.1deg); box-shadow: 0 12px 20px -12px var(--shade); font: 400 1.12rem/1.5 var(--hand); }
 .sticky b { display: block; font-size: 1.28rem; line-height: 1.35; margin: 2px 0 6px; }
 
@@ -214,6 +225,7 @@ footer .sheet { display: flex; flex-wrap: wrap; justify-content: space-between; 
 @media (max-width: 1020px) {
   :root { --margin: 150px; --gap: 26px; }
   .open, .reach { grid-template-columns: 1fr; }
+  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .photo { max-width: 520px; }
 }
 @media (max-width: 860px) {
@@ -407,56 +419,88 @@ footer .sheet { display: flex; flex-wrap: wrap; justify-content: space-between; 
   </article>
 </section>
 
-<section id="projects" class="row">
-  <div class="m">Demos and live apps</div>
-  <div class="main">
-    <h2>Things I have made</h2>
-    <div class="projects">
-      <article class="project">
-        <div class="taped"><div class="pic"><img loading="lazy" src="https://img.youtube.com/vi/hHJL5MnJupI/maxresdefault.jpg" alt="AI Business Analyst demo video"></div></div>
-        <h3>AI Business Analyst, Michael</h3>
-        <p class="with">AI agent, LangChain, NLP</p>
-        <p>Natural language interface for business data. Multi-turn context, dynamic insights, structured outputs.</p>
-        <div class="go"><a href="https://www.youtube.com/watch?v=hHJL5MnJupI" target="_blank" rel="noopener">Watch demo</a><a href="https://github.com/taopi74" target="_blank" rel="noopener">GitHub</a></div>
-      </article>
-      <article class="project">
-        <div class="taped"><div class="pic"><img loading="lazy" src="https://img.youtube.com/vi/6UZaxSSOSQY/maxresdefault.jpg" alt="AI Interviewer demo video"></div></div>
-        <h3>AI Interviewer Platform</h3>
-        <p class="with">Live app, Django, Gemini</p>
-        <p>Multi-turn interview simulator with dynamic questions, intent routing, and full context retention.</p>
-        <div class="go"><a href="https://ai-interviewer-opi.onrender.com" target="_blank" rel="noopener">Open app</a><a href="https://www.youtube.com/watch?v=6UZaxSSOSQY" target="_blank" rel="noopener">Watch demo</a></div>
-      </article>
-      <article class="project">
-        <div class="taped"><div class="pic"><img loading="lazy" src="https://img.youtube.com/vi/JmQGSjxRa3A/maxresdefault.jpg" alt="AI Web Testing Agent demo video"></div></div>
-        <h3>AI Web Testing Agent</h3>
-        <p class="with">Live app, Streamlit</p>
-        <p>Autonomous website testing agent with tool-calling, state management, and structured outputs.</p>
-        <div class="go"><a href="https://webtestingai.streamlit.app" target="_blank" rel="noopener">Open app</a><a href="https://www.youtube.com/watch?v=JmQGSjxRa3A" target="_blank" rel="noopener">Watch demo</a></div>
-      </article>
-      <article class="project">
-        <div class="taped"><div class="pic"><img loading="lazy" src="https://img.youtube.com/vi/ep4RpAUlN48/maxresdefault.jpg" alt="Voice assistant demo video"></div></div>
-        <h3>Voice-Activated AI Assistant</h3>
-        <p class="with">Voice AI, Groq, Deepgram</p>
-        <p>Real-time STT/TTS assistant with intent detection and live transcription for service workflows.</p>
-        <div class="go"><a href="https://www.youtube.com/watch?v=ep4RpAUlN48" target="_blank" rel="noopener">Watch demo</a></div>
-      </article>
-      <article class="project">
-        <div class="taped"><div class="pic"><svg class="ink" viewBox="0 0 320 180" role="img" aria-label="Sketch of a microphone and a sound wave"><path d="M62 58c0-22 34-22 34 0v34c0 22-34 22-34 0zM50 88c0 38 58 38 58 0M79 117v24M62 142c12-2 24 1 35-1M136 92c6 0 6-14 11-14s6 30 12 30 6-52 12-52 7 74 13 74 6-88 13-88 7 70 13 70 6-40 12-40 6 28 12 28 5-14 10-14 6 6 26 6"/></svg></div></div>
-        <h3>Bengali Voice Companion</h3>
-        <p class="with">Custom STT/TTS</p>
-        <p>Custom Bengali speech engine with advanced NLP for accurate native-language interaction.</p>
-        <div class="go"><a href="https://github.com/taopi74" target="_blank" rel="noopener">GitHub</a></div>
-      </article>
-      <article class="project">
-        <div class="taped"><div class="pic"><svg class="ink" viewBox="0 0 320 180" role="img" aria-label="Sketch of a road with its lane lines detected at night"><path d="M20 62c90-3 190 2 282-1M138 62C112 98 74 136 34 168M184 62c26 36 62 72 104 105M154 63c-9 32-24 70-42 104M169 63c10 34 26 70 46 103M252 20c-16 4-15 26 3 27-9-7-9-19-3-27zM60 26v5M104 18v5M200 32v5M30 44v4"/><path stroke="var(--red)" d="M88 112l34-3 1 29-36 2zM196 110l34 2-1 28-33-1z"/></svg></div></div>
-        <h3>Lane Marking Detection</h3>
-        <p class="with">Deep learning, CNN</p>
-        <p><mark>Accepted at IEEE STI 5.0.</mark> Enhanced lane detection from night vision and occluded images.</p>
-      </article>
+<section id="projects">
+  <div class="row">
+    <div class="m">Company projects</div>
+    <div class="main">
+      <h2>Built at work</h2>
+      <div class="projects">
+        <article class="project">
+          <div class="taped"><div class="pic"><svg class="ink" viewBox="0 0 240 180" role="img" aria-label="Sketch of a request moving through two teams to done"><path d="M22 72c12-2 30 1 44-1 2 12-1 24 1 36-14 2-30-1-45 1 1-12-1-24 0-36zM102 26c14-1 28 1 42 0 1 10-1 20 0 31-14 1-28-1-42 0 1-10-1-21 0-31zM102 122c14-1 28 1 42 0 1 10-1 20 0 31-14 1-28-1-42 0 1-10-1-21 0-31z"/><path d="M38 82a6 6 0 1112 0 6 6 0 01-12 0M33 101c1-13 22-13 23 0M112 38h22M112 46h14M112 134h22M112 142h14"/><path class="r" d="M70 84c14-3 12-40 28-42M91 36l8 6-7 7M70 95c14 3 12 40 28 42M91 131l8 6-7 7M148 42c18 2 14 32 27 38M165 78l11 3-1-11M148 137c18-2 14-34 27-40M175 108l1-11-11 2"/><path class="g" d="M178 89c0-28 44-28 44 0s-44 28-44 0zM189 90l8 9 15-19"/></svg></div></div>
+          <h3>CareFlow</h3>
+          <p class="with">Enterprise healthcare, USA</p>
+          <p>Moves patient intake, nursing and HR work through one automated flow.</p>
+        </article>
+        <article class="project">
+          <div class="taped"><div class="pic"><svg class="ink" viewBox="0 0 240 180" role="img" aria-label="Sketch of a document being signed"><path d="M66 16c30-2 62 1 92 0l16 18c-1 42 1 86 0 128-36 2-74-1-109 1 2-48-1-98 1-147zM158 16c1 7-1 12 0 18h16"/><path class="y" d="M84 72h56"/><path d="M84 40h50M84 56h70M84 73h54M84 89h68M84 144h70"/><path class="g" d="M88 138c8-24 18-30 17-17-1 10-10 20-6 20 6 0 10-19 15-18 4 1-3 14 3 14 5 0 7-10 12-10 4 0 0 9 6 9 7 0 12-7 22-8"/><path class="r" d="M166 122l36-50 12 9-36 50-15 6zM195 81l12 9"/></svg></div></div>
+          <h3>CareSign</h3>
+          <p class="with">Enterprise healthcare, USA</p>
+          <p>Sends care documents out for signature and tracks what is signed.</p>
+        </article>
+        <article class="project">
+          <div class="taped"><div class="pic"><svg class="ink" viewBox="0 0 240 180" role="img" aria-label="Sketch of messy sheets turning into one clean table"><path d="M20 40l46-9 5 32-46 9zM30 78l48 8-6 34-47-8zM18 128l44-7 4 28-44 7zM22 51l46-9M35 38l5 31M28 95l47 8M47 81l-6 35M20 142l44-7"/><path class="r" d="M88 92c12-8 20 8 34-1M113 80l10 11-13 9"/><path class="y" d="M137 46h84"/><path d="M136 36c28-1 56 1 85 0 1 36-1 72 0 109-28 1-56-1-85 0 1-36-1-73 0-109zM136 57h85M136 79h85M136 101h85M136 123h85M165 36v109M193 36v109"/><path class="g" d="M200 68l4 5 9-11M200 90l4 5 9-11M200 112l4 5 9-11M200 134l4 5 9-11"/></svg></div></div>
+          <h3>Dumpsheet</h3>
+          <p class="with">Enterprise healthcare, USA</p>
+          <p>Turns messy spreadsheet dumps into one clean, checked table.</p>
+        </article>
+      </div>
     </div>
-    <aside class="sticky">Still researching<b>Multi-lane detection from night vision and occluded images</b>Robust lane detection when visibility is low.</aside>
+  </div>
+  <div class="row">
+    <div class="m">Demos and live apps</div>
+    <div class="main">
+      <h2>Things I have made</h2>
+      <div class="projects">
+        <article class="project">
+          <div class="taped"><a class="pic" href="https://www.youtube.com/watch?v=hHJL5MnJupI" target="_blank" rel="noopener" data-video="hHJL5MnJupI" data-name="AI Business Analyst, Michael"><svg class="ink" viewBox="0 0 240 180" role="img" aria-label="Sketch of a question answered with a chart"><path d="M112 20c34-2 70 1 104 0 2 11-1 22 0 33-8 1-14 0-20 0l3 12-15-12c-24 1-48-1-72 0 1-11-1-22 0-33z"/><path d="M124 32h78M124 42h46"/><path d="M24 72c40-2 82 1 122 0 1 30-1 60 0 90-32 1-64-1-96 0l-16 11 3-11h-13c1-30-1-60 0-90z"/><path d="M42 144h86M42 88v56"/><path class="y" d="M59 143v-22M81 143v-36M103 143v-50"/><path d="M52 143v-23h14v23M74 143v-37h14v37M96 143v-51h14v51"/><path class="r" d="M48 112c20-4 40-14 66-34M103 77l12 0-3 11"/></svg><span class="play">Play demo</span></a></div>
+          <h3>AI Business Analyst, Michael</h3>
+          <p class="with">AI agent, LangChain, NLP</p>
+          <p>Natural language interface for business data. Multi-turn context, dynamic insights, structured outputs.</p>
+          <div class="go"><a href="https://github.com/taopi74" target="_blank" rel="noopener">GitHub</a></div>
+        </article>
+        <article class="project">
+          <div class="taped"><a class="pic" href="https://www.youtube.com/watch?v=6UZaxSSOSQY" target="_blank" rel="noopener" data-video="6UZaxSSOSQY" data-name="AI Interviewer Platform"><svg class="ink" viewBox="0 0 240 180" role="img" aria-label="Sketch of a robot interviewing a person"><path d="M30 76c16-2 34 1 50 0 1 13-1 26 0 38-16 1-34-1-50 0 1-12-1-25 0-38zM55 76V62M51 58a4 4 0 118 0 4 4 0 01-8 0M22 88v14M88 88v14M24 150c0-34 62-34 62 0"/><path class="g" d="M41 90a4 4 0 118 0 4 4 0 01-8 0M61 90a4 4 0 118 0 4 4 0 01-8 0M46 104h18"/><path d="M164 92c0-26 38-26 38 0s-38 26-38 0zM152 150c0-36 62-36 62 0M164 88c12 2 26-2 34-10"/><path d="M14 158h212"/><path class="r" d="M66 20c18-1 36 1 54 0 1 9-1 18 0 27-12 1-22 0-32 0l-10 10 1-10H66c1-9-1-18 0-27z"/><path class="r" d="M88 29c1-7 12-6 10 1-1 4-6 4-6 8M92 42v0"/><path d="M134 30c18-1 36 1 54 0 1 9-1 17 0 26-6 1-10 0-14 0l1 9-11-9h-30c1-9-1-17 0-26zM144 39h34M144 47h22"/></svg><span class="play">Play demo</span></a></div>
+          <h3>AI Interviewer Platform</h3>
+          <p class="with">Live app, Django, Gemini</p>
+          <p>Multi-turn interview simulator with dynamic questions, intent routing, and full context retention.</p>
+          <div class="go"><a href="https://ai-interviewer-opi.onrender.com" target="_blank" rel="noopener">Open app</a></div>
+        </article>
+        <article class="project">
+          <div class="taped"><a class="pic" href="https://www.youtube.com/watch?v=JmQGSjxRa3A" target="_blank" rel="noopener" data-video="JmQGSjxRa3A" data-name="AI Web Testing Agent"><svg class="ink" viewBox="0 0 240 180" role="img" aria-label="Sketch of a web page being checked for bugs"><path d="M26 24c62-2 126 1 188 0 2 40-1 80 0 120-62 2-126-1-188 0 1-40-1-80 0-120zM26 44h188M36 34h1M46 34h1M56 34h1M74 34h90"/><path class="y" d="M66 104h62"/><path d="M66 62h70M66 83h54M66 104h62M66 125h44"/><path class="g" d="M42 62l5 6 10-13M42 83l5 6 10-13M42 125l5 6 10-13"/><path class="r" d="M43 98l12 12M55 98l-12 12"/><path d="M150 90c0-34 50-34 50 0s-50 34-50 0zM193 108l24 27"/><path class="r" d="M167 92c0-15 17-15 17 0s-17 15-17 0zM175 81v22M167 86l-6-4M167 93h-7M168 99l-5 5M184 86l6-4M184 93h7M183 99l5 5"/></svg><span class="play">Play demo</span></a></div>
+          <h3>AI Web Testing Agent</h3>
+          <p class="with">Live app, Streamlit</p>
+          <p>Autonomous website testing agent with tool-calling, state management, and structured outputs.</p>
+          <div class="go"><a href="https://webtestingai.streamlit.app" target="_blank" rel="noopener">Open app</a></div>
+        </article>
+        <article class="project">
+          <div class="taped"><a class="pic" href="https://www.youtube.com/watch?v=ep4RpAUlN48" target="_blank" rel="noopener" data-video="ep4RpAUlN48" data-name="Voice-Activated AI Assistant"><svg class="ink" viewBox="0 0 240 180" role="img" aria-label="Sketch of a person speaking to a phone assistant"><path d="M22 74c0-32 46-32 46 0s-46 32-46 0zM10 152c0-44 70-44 70 0M54 80c4 4 9 3 11 0"/><path class="r" d="M82 66c6 6 6 14 0 20M94 58c10 10 10 26 0 36M106 50c14 14 14 38 0 52"/><path d="M142 22c22-2 44 1 66 0 6 0 8 4 8 9-1 38 1 76 0 114 0 6-3 8-8 8-22 1-44-1-66 0-6 0-8-3-8-8 1-38-1-76 0-114 0-6 3-9 8-9zM166 32h18"/><path class="g" d="M146 74h6l5-14 7 30 8-44 8 48 7-30 5 10h12"/><path class="y" d="M148 118h50"/><path d="M148 118h50M148 134h32"/></svg><span class="play">Play demo</span></a></div>
+          <h3>Voice-Activated AI Assistant</h3>
+          <p class="with">Voice AI, Groq, Deepgram</p>
+          <p>Real-time STT/TTS assistant with intent detection and live transcription for service workflows.</p>
+        </article>
+        <article class="project">
+          <div class="taped"><div class="pic"><svg class="ink" viewBox="0 0 240 180" role="img" aria-label="Sketch of a microphone turning speech into Bengali text"><path d="M40 54c0-24 36-24 36 0v36c0 24-36 24-36 0zM27 86c0 42 62 42 62 0M58 118v28M40 147c12-2 24 1 37-1M41 62h12M41 76h12"/><path class="r" d="M100 88c5 0 5-12 9-12s5 26 10 26 5-44 10-44 6 60 11 60"/><path d="M146 50c24-2 48 1 72 0 1 20-1 40 0 60-14 1-28 0-42 0l-13 14 2-14h-19c1-20-1-40 0-60z"/><path class="y" d="M154 84h56"/><text x="182" y="90" text-anchor="middle" lang="bn">বাংলা</text></svg></div></div>
+          <h3>Bengali Voice Companion</h3>
+          <p class="with">Custom STT/TTS</p>
+          <p>Custom Bengali speech engine with advanced NLP for accurate native-language interaction.</p>
+          <div class="go"><a href="https://github.com/taopi74" target="_blank" rel="noopener">GitHub</a></div>
+        </article>
+        <article class="project">
+          <div class="taped"><div class="pic"><svg class="ink" viewBox="0 0 240 180" role="img" aria-label="Sketch of a road with its lane lines detected at night"><path d="M12 66c70-3 146 2 216-1M104 66C82 100 52 136 20 166M136 66c22 34 52 70 84 100M190 18c-17 4-16 28 3 29-9-8-9-20-3-29zM42 26v5M78 40v5M116 22v5M152 38v5M24 48v4"/><path class="y" d="M120 76v14M120 104v20M120 140v28"/><path d="M116 76h8v14h-8zM115 104h10v20h-10zM113 140h14v28h-14z"/><path class="g" d="M62 104l30-2 1 26-32 2zM150 102l30 2 1 26-32-2z"/></svg></div></div>
+          <h3>Lane Marking Detection</h3>
+          <p class="with">Deep learning, CNN</p>
+          <p><mark>Accepted at IEEE STI 5.0.</mark> Enhanced lane detection from night vision and occluded images.</p>
+        </article>
+      </div>
+      <aside class="sticky">Still researching<b>Multi-lane detection from night vision and occluded images</b>Robust lane detection when visibility is low.</aside>
+    </div>
   </div>
 </section>
+
+<dialog class="player" id="player" aria-labelledby="playerName">
+  <header><h3 id="playerName"></h3><button class="icon" type="button" id="playerClose" aria-label="Close video"><svg class="ink" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5c5 5 9 9 14 14M19 5C14 10 10 14 5 19"/></svg></button></header>
+  <div id="playerBox"></div>
+</dialog>
 
 <section id="contact" class="row">
   <div class="m">I reply within 24 hours</div>
@@ -511,6 +555,25 @@ const pen = new IntersectionObserver(entries => entries.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('in'); pen.unobserve(e.target); }
 }), { threshold: 0.6 });
 document.querySelectorAll('.draw').forEach(el => pen.observe(el));
+
+/* Demo videos open on the page; the YouTube link still works without this. */
+const player = document.getElementById('player');
+const playerBox = document.getElementById('playerBox');
+document.querySelectorAll('[data-video]').forEach(a => a.addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || !player.showModal) return;
+  e.preventDefault();
+  const frame = document.createElement('iframe');
+  frame.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.video + '?autoplay=1&rel=0';
+  frame.title = a.dataset.name;
+  frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+  frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  document.getElementById('playerName').textContent = a.dataset.name;
+  playerBox.replaceChildren(frame);
+  player.showModal();
+}));
+document.getElementById('playerClose').addEventListener('click', () => player.close());
+player.addEventListener('click', e => { if (e.target === player) player.close(); });
+player.addEventListener('close', () => playerBox.replaceChildren());
 
 /* Visitor counter: adds one per browser, then only reads the total. */
 (async () => {
